@@ -27,7 +27,7 @@ $app->map->middleware(new BridgeMiddleware(array(
 Example using some double-pass middlewares
 https://github.com/Lansoweb/LosRateLimit
 
-```
+```php
 $app->map->middleware(new BridgeMiddleware(
     new LosMiddleware\RateLimit\RateLimit(new \LosMiddleware\RateLimit\Storage\FileStorage(), array())
 ));
