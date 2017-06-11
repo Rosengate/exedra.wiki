@@ -12,14 +12,24 @@ Although in exedra, you're free to return whether a string or the response objec
 
 For example :
 ```php
-$app->map->middleware(function(Context $ctx) {
-    // this one will be ResponseInterface
-    $response = $ctx->next($ctx);
+$app->map->middleware(function(Context $context) {
+    // this one will be Response object
+    $response = $context->next($context);
     
     return $response;
 });
 $app->map->middleware(new BridgeMiddleware(array(
     // list of psr7 middlewares
+));
+```
+
+## Examples
+Example using some double-pass middlewares
+https://github.com/Lansoweb/LosRateLimit
+
+```
+$app->map->middleware(new BridgeMiddleware(
+    new LosMiddleware\RateLimit\RateLimit(new \LosMiddleware\RateLimit\Storage\FileStorage(), array())
 ));
 ```
 
