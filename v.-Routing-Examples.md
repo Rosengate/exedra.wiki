@@ -16,8 +16,7 @@ $app->map['contact-us']
 
 You can also tag the route.
 ```php
-$app->map
-    ->get('/faq')
+$app->map->get('/faq')
     ->tag('faq')->execute(function() {
     });
 ```
