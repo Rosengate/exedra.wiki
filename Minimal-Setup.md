@@ -1,27 +1,24 @@
-Exedra by the most basic form is just an application made of a service container, request, and response object, a router, a context, and some other minor things like
+Exedra by the most basic design is just an application made of a service container, request, and response object, a router, a context, and some other minor things like
 - ```Exedra\Path```
 - ```Exedra\Url\UrlFactory```
 - ```Exedra\Routing\Factory```
 
-## Bootstrap
+### Hello world bootstrap
+Create a file named, ```app.php```. (any file name is cool)
 ```php
-<?php
 require_once __DIR__.'/vendor/autoload.php';
 
 $app = new \Exedra\Application(__DIR__);
 
-return $app;
-```
-## Hello World
-Add a little bit of routing to see some result.
-```php
 $app->map['hello']->get('/')->execute(function()
 {
     return 'hello world';
 });
+
+return $app;
 ```
 
-## Dispatch
+### Dispatch
 Then create a */public/index.php* as the front controller in order to test your app.
 ```php
 <?php
