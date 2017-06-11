@@ -1,6 +1,30 @@
-#### Chainable routing
+## Simple Routes
 ```php
-// global middleware
+$app->map->get('/')
+    ->execute(function(Context $context) {
+    });
+```
+
+You can name the route on the ```$map[key]```. This is useful when you need to refer or call this route back later.
+```php
+$app->map['contact-us']
+    ->method(['GET', 'POST'])
+    ->path('/contact-us')
+    ->execute(function() {
+    });
+```
+
+You can also tag the route.
+```php
+$app->map
+    ->get('/faq')
+    ->tag('faq')->execute(function() {
+    });
+```
+
+## Global middleware
+Apply middleware to all requests
+```php
 $app->map->middleware(function($context)
 {
     return $context->next($context);
@@ -8,17 +32,10 @@ $app->map->middleware(function($context)
 
 // or specify by class name
 $app->map->middleware(\App\Middleware\All::CLASS);
+```
 
-$app->map['index']->get('/')
-    ->execute(function(Context $context) {
-    });
-
-$app->map['contact-us']
-    ->method(['GET', 'POST'])
-    ->path('/contact-us')
-    ->execute(function() {
-    });
-
+## Chainable routing
+```php
 $app->map['api']->any('/api')->middleware(\App\Middleware\Api::CLASS)->group(function($api)
 {
     // or inversely, you can register the middleware into the current route, through this group.
@@ -75,7 +92,7 @@ $app->map['api']->any('/api')->middleware(\App\Middleware\Api::CLASS)->group(fun
 return $app;
 ```
 
-#### Array of routing
+## Map of array routing
 ```php
 $app->map->addRoutes(array(
     'book' => array(
