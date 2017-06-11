@@ -32,6 +32,19 @@ $app->map->middleware(new BridgeMiddleware(
     new LosMiddleware\RateLimit\RateLimit(new \LosMiddleware\RateLimit\Storage\FileStorage(), array())
 ));
 ```
+Another examples
+```php
+//(Required only if Zend\Diactoros\Stream is not detected)
+Middleware::setStreamFactory(function ($file, $mode) {
+    return new Stream($file, $mode);
+});
+
+$app->map->middleware(new BridgeMiddleware(array(
+    Middleware::PhpSession(),
+    Middleware::ClientIp(),
+    Middleware::Csrf()->autoInsert()
+)));
+```
 
 more on :
 https://github.com/php-fig/fig-standards/blob/master/proposed/http-middleware/middleware-meta.md
