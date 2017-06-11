@@ -33,7 +33,7 @@ $app->map->middleware(function($context)
 $app->map->middleware(\App\Middleware\All::CLASS);
 ```
 
-## Chainable routing
+## Nested routing example
 ```php
 $app->map['api']->any('/api')->middleware(\App\Middleware\Api::CLASS)->group(function($api)
 {
