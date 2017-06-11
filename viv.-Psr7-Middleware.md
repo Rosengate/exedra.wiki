@@ -51,7 +51,7 @@ $app->map->middleware(new BridgeMiddleware(array(
 )));
 
 $app->map->any('/')->execute(function(\Exedra\Runtime\Context $context) {
-    return '<form method="post"><input type="text" /></form>';
+    return '<html><head></head><body><form method="post"><input type="text" /></form></body></html>';
 });
 ```
 
