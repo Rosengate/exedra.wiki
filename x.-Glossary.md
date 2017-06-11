@@ -1,4 +1,3 @@
-## Glossary
 Throughout the codes, and doc, you'll find a lot of terms such as Application, Context, Routing Group, Finding and etc.
 
 ### Exedra\Application
