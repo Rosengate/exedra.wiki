@@ -33,6 +33,7 @@ $app->map->middleware(new BridgeMiddleware(
 ));
 ```
 Another examples
+https://github.com/oscarotero/psr7-middlewares#csrf
 ```php
 //(Required only if Zend\Diactoros\Stream is not detected)
 Middleware::setStreamFactory(function ($file, $mode) {
