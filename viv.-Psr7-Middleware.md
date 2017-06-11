@@ -32,9 +32,12 @@ $app->map->middleware(new BridgeMiddleware(
     new LosMiddleware\RateLimit\RateLimit(new \LosMiddleware\RateLimit\Storage\FileStorage(), array())
 ));
 ```
-Another examples
+Another example
 https://github.com/oscarotero/psr7-middlewares#csrf
 ```php
+use Exedra\Http\Stream;
+use Psr7Middlewares\Middleware;
+
 //(Required only if Zend\Diactoros\Stream is not detected)
 Middleware::setStreamFactory(function ($file, $mode) {
     return new Stream($file, $mode);
