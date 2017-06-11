@@ -46,8 +46,13 @@ Middleware::setStreamFactory(function ($file, $mode) {
 $app->map->middleware(new BridgeMiddleware(array(
     Middleware::PhpSession(),
     Middleware::ClientIp(),
-    Middleware::Csrf()->autoInsert()
+    Middleware::Csrf()->autoInsert(),
+    Middleware::debugBar()
 )));
+
+$app->map->any('/')->execute(function(\Exedra\Runtime\Context $context) {
+    return '<form method="post"><input type="text" /></form>';
+});
 ```
 
 more on :
