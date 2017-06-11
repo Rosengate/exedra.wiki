@@ -1,4 +1,4 @@
-# Installation
+Composer is the best way to manage your dependencies, install your favorite packages etc.
 
 ## Composer
 
