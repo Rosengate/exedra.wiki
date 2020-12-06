@@ -24,9 +24,6 @@ $router['hello']->any('/hello')->group(function(Group $group) {
 // dispatch the guzzle ServerRequest
 $finding = $router->findByRequest($request = ServerRequest::fromGlobals());
 
-if(!$finding->isSuccess())
-    throw new \Exception('Oops, couldn\'t match any page.');
-
 $callStack = $finding->getCallStack();
 
 echo $callStack->next($request, $callStack->getNextCaller());
